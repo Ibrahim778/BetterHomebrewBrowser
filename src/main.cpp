@@ -76,9 +76,11 @@ SceVoid PluginStart(Plugin *plugin)
     {
         SceUInt64 buff = 0;
         SceUID itlsID = _vshKernelSearchModuleByName("itlsKernel", &buff);
+        buff = 0;
+        SceUID tlsFixID = _vshKernelSearchModuleByName("tls_fixer_kernel", &buff);
         
         print("iTLS-Enso: 0x%X\n", itlsID);
-        if(itlsID < 0)
+        if(itlsID < 0 && tlsFixID < 0)
         {
             new page::TextPage(msg_no_itls);
             return;
