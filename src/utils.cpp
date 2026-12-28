@@ -1,6 +1,6 @@
 /* 
     BetterHomebrewBrowser, A homebrew browser for the PlayStation Vita with background downloading support
-    Copyright (C) 2025 Muhammad Ibrahim
+    Copyright (C) 2026 Muhammad Ibrahim
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -31,6 +31,22 @@
 
 using namespace paf;
 using namespace paf::common;
+
+extern "C" SceUID _vshKernelSearchModuleByName(const char *name, SceUInt64 *unk); 
+
+bool Utils::CheckTLS() 
+{
+    const char *tlsPluginIds[] = {"itlsKernel", "tls_fixer_kernel", "vitals_kernel"};
+    const unsigned int TLS_PLUGIN_COUNT = 3;
+    for(int i = 0; i < TLS_PLUGIN_COUNT; ++i) {
+        SceUInt64 buff = 0;
+        if(_vshKernelSearchModuleByName(tlsPluginIds[i], &buff) > 0) {
+            return true;
+        }
+    }
+    
+    return false;
+}
 
 void Utils::HttpsToHttp(const char *src, paf::string& outURL)
 { 

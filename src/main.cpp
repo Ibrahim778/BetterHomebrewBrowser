@@ -1,6 +1,6 @@
 /* 
     BetterHomebrewBrowser, A homebrew browser for the PlayStation Vita with background downloading support
-    Copyright (C) 2024 Muhammad Ibrahim
+    Copyright (C) 2026 Muhammad Ibrahim
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -47,7 +47,6 @@ extern "C" {
     const int			sceUserMainThreadPriority = SCE_KERNEL_DEFAULT_PRIORITY_USER;
     const unsigned int	sceUserMainThreadStackSize = SCE_KERNEL_THREAD_STACK_SIZE_DEFAULT_USER_MAIN;
 
-    SceUID _vshKernelSearchModuleByName(const char *name, SceUInt64 *unk);
     int curl_global_memmanager_set_np(void *(*allocate)(size_t), void (*deallocate)(void *), void *(*reallocate)(void *, size_t));
 }
 
@@ -72,19 +71,10 @@ SceVoid PluginStart(Plugin *plugin)
     
     int subVersion = sce_paf_atoi(&fw.versionString[2]); // Too lazy to figure out how fw.version works (lol)
 
-    if(subVersion < 68) // Version 3.68 introduced TLS 1.2 and doesn't need iTLS-Enso
+    if(subVersion < 68) // Version 3.68 introduced TLS 1.2 and doesn't need additional patches.
     {
-        SceUInt64 buff = 0;
-        SceUID itlsID = _vshKernelSearchModuleByName("itlsKernel", &buff);
-        buff = 0;
-        SceUID tlsFixID = _vshKernelSearchModuleByName("tls_fixer_kernel", &buff);
-        
-        print("iTLS-Enso: 0x%X\n", itlsID);
-        if(itlsID < 0 && tlsFixID < 0)
-        {
+        if(!Utils::CheckTLS()) 
             new page::TextPage(msg_no_itls);
-            return;
-        }
     }
     
     sceShellUtilInitEvents(0);

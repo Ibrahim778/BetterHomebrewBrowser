@@ -25,6 +25,7 @@ namespace Utils
 {
     void InitMusic();
     SceVoid StartBGDL();
+    bool CheckTLS();
  
     void HttpsToHttp(const char *src, paf::string &outURL);
     bool IsValidURLSCE(const char *url); //Can this URL be used with SceHttp?
