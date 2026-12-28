@@ -32,6 +32,19 @@
 using namespace paf;
 using namespace paf::common;
 
+bool Utils::CheckTLS() 
+{
+    std::vector<paf::string> tlsPluginIds = {"itlsKernel", "tls_fixer_kernel", "vitals_kernel"};
+    for(auto& id : tlsPluginIds) {
+        buff = 0;
+        if(_vshKernelSearchModuleByName(id.c_str(), &buff) > 0) {
+            return true;
+        }
+    }
+    
+    return false;
+}
+
 void Utils::HttpsToHttp(const char *src, paf::string& outURL)
 { 
     if(sce_paf_strncmp(src, "https", 5) != 0)

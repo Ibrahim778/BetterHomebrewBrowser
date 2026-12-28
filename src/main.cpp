@@ -72,19 +72,10 @@ SceVoid PluginStart(Plugin *plugin)
     
     int subVersion = sce_paf_atoi(&fw.versionString[2]); // Too lazy to figure out how fw.version works (lol)
 
-    if(subVersion < 68) // Version 3.68 introduced TLS 1.2 and doesn't need iTLS-Enso
+    if(subVersion < 68) // Version 3.68 introduced TLS 1.2 and doesn't need additional patches.
     {
-        SceUInt64 buff = 0;
-        SceUID itlsID = _vshKernelSearchModuleByName("itlsKernel", &buff);
-        buff = 0;
-        SceUID tlsFixID = _vshKernelSearchModuleByName("tls_fixer_kernel", &buff);
-        
-        print("iTLS-Enso: 0x%X\n", itlsID);
-        if(itlsID < 0 && tlsFixID < 0)
-        {
+        if(!Utils::CheckTLS()) 
             new page::TextPage(msg_no_itls);
-            return;
-        }
     }
     
     sceShellUtilInitEvents(0);
